@@ -1,0 +1,34 @@
+\documentclass[a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+
+\title{State in State Estimation}
+\date{}
+
+\begin{document}
+    \maketitle
+
+    \section{Definition}
+        In dynamical systems and state estimation, the \textbf{state} is a set of variables that summarizes the information about a system at a given time needed to predict its future evolution when subsequent inputs are known. An appropriately chosen state is sufficient for predicting future system behavior without retaining the entire history of past inputs and observations. The state variables and their dimension depend on the system model and the quantities of interest \cite{kalman-1960-a-new-approach-to-linear-filtering-and-prediction-problems,simon-2006-optimal-state-estimation,thrun-2005-probabilistic-robotics}.
+
+        In a discrete-time stochastic state-space model, the state is denoted by $x_k$ and evolves according to
+        \begin{equation}
+            x_{k+1} = f(x_k,u_k,w_k),
+        \end{equation}
+        where $u_k$ is the control input, $w_k$ is process noise, and $f$ is the state-transition function. A valid state representation satisfies the first-order Markov property
+        \begin{equation}
+            p(x_{k+1}\mid x_{0:k},u_{0:k})
+            = p(x_{k+1}\mid x_k,u_k).
+        \end{equation}
+        The observation $z_k$ is a measurement related to, but not necessarily identical to, the state:
+        \begin{equation}
+            z_k = h(x_k,v_k),
+        \end{equation}
+        where $h$ is the observation function and $v_k$ is measurement noise \cite{simon-2006-optimal-state-estimation,thrun-2005-probabilistic-robotics}.
+
+        For example, a mobile robot's state may include its position, orientation, and linear and angular velocities. The state need not be directly observable: \textbf{state estimation} infers the unknown state from a dynamical model, control inputs, and noisy measurements. A point estimate $\hat{x}_k$ or a posterior distribution $p(x_k\mid z_{1:k},u_{0:k-1})$ represents knowledge about the state, rather than the true state itself \cite{thrun-2005-probabilistic-robotics,simon-2006-optimal-state-estimation}.
+
+    \bibliographystyle{plainnat}
+    \bibliography{/home/donkarlo/Dropbox/repo/nd_shared_research/bibliography/bibliography.bib}
+\end{document}

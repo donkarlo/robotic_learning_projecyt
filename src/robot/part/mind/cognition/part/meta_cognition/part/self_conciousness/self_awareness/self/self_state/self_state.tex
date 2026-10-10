@@ -1,0 +1,45 @@
+\documentclass[a4paper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+
+\title{Self-State Representation}
+\date{}
+
+\begin{document}
+   \maketitle
+
+   \section{Definition}
+      A \textbf{self-state representation} is an internal representation of an agent's current condition with respect to its body, internal regulatory processes, and self-related cognition. In cognitive neuroscience, these aspects are studied through interacting forms of bodily, environmental, and mental self-processing rather than through a single universally agreed state vector. \cite{qin-2020-linking-bodily-environmental-and-mental-states-in-the-self} propose three connected levels of self-processing: \emph{interoceptive}, \emph{exteroceptive}, and \emph{mental-self} processing. Their distinctions provide a neuroscientific motivation for combining physiological, sensorimotor, and cognitive information in a computational model of self-state.
+
+   \section{A computational decomposition}
+      For an artificial agent, we propose the following \emph{modelling abstraction}:
+      \begin{equation}
+         \mathbf{s}^{\mathrm{self}}_t =
+         \begin{bmatrix}
+            \mathbf{s}^{\mathrm{body}}_t\\
+            \mathbf{s}^{\mathrm{internal}}_t\\
+            \mathbf{s}^{\mathrm{cognitive}}_t
+         \end{bmatrix}.
+      \end{equation}
+      Here, the three components represent:
+      \begin{itemize}
+         \item \textbf{Body state} ($\mathbf{s}^{\mathrm{body}}_t$): the agent's estimated posture, position, orientation, motion, and other bodily or sensorimotor variables.
+         \item \textbf{Internal state} ($\mathbf{s}^{\mathrm{internal}}_t$): physiological or artificial regulatory variables, such as energy availability, temperature, and other conditions relevant to maintaining viability.
+         \item \textbf{Cognitive state} ($\mathbf{s}^{\mathrm{cognitive}}_t$): internal cognitive variables such as currently represented goals, intentions, beliefs, or active plans.
+      \end{itemize}
+      This partition is \textbf{proposed for computational modelling}; it is not an equation derived or reported by \cite{qin-2020-linking-bodily-environmental-and-mental-states-in-the-self}. In particular, their \emph{exteroceptive-processing} level encompasses processing of body--environment information and should not be equated strictly with the body-state component of this vector. Likewise, \emph{interoceptive} and \emph{mental-self} processing provide conceptual parallels rather than one-to-one mathematical identities.
+
+   \section{Neuroscientific motivation}
+      \paragraph{Interoception and embodied inference.}
+         \cite{seth-2013-interoceptive-inference-emotion-and-the-embodied-self} describe interoceptive inference as predictive modelling of the causes of signals arising from inside the body, relating these predictions to emotion, body ownership, and embodied self-experience. This supports including internally regulated variables and their estimates in a model of the agent's self-related condition.
+
+      \paragraph{Integration of physiological and cognitive information.}
+         \cite{koban-2021-the-self-in-context-brain-systems-linking-mental-and-physical-health} discuss neural systems that jointly regulate somatic physiology and higher-level cognition, using self-in-context models that integrate information across sensory modalities and time. This motivates considering body, regulatory, and cognitive representations as interacting components rather than independent isolated states.
+
+      \paragraph{Distinguishing representation from estimation.}
+         The variables in $\mathbf{s}^{\mathrm{self}}_t$ describe \emph{what} is represented, not \emph{how} that representation is neurally encoded or estimated. Neural population activity, predictive processing, and probabilistic inference are candidate mechanisms for constructing or updating such a representation; the stacked-vector notation alone does not establish a specific neural implementation. The representation is also not, by itself, evidence of conscious self-awareness.
+
+   \bibliographystyle{plainnat}
+   \bibliography{/home/donkarlo/Dropbox/repo/nd_shared_research/bibliography/bibliography.bib}
+\end{document}
