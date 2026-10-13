@@ -31,7 +31,14 @@
 
 \begin{document}
 \maketitle
-    An inhibitory postsynaptic potential (IPSP) is a kind of synaptic potential that makes a postsynaptic neuron less likely to generate an action potential \seeherefooter{https://en.wikipedia.org/wiki/Inhibitory_postsynaptic_potential}.
+    \section{Introduction}
+        An \emph{inhibitory postsynaptic potential} (IPSP) is a graded postsynaptic electrical response that decreases the probability of an action potential in the receiving neuron. Like an excitatory postsynaptic potential (EPSP), it arises from synaptically induced changes in membrane conductance, varies with the strength and temporal pattern of synaptic input, and contributes to the integration of signals within neural circuits. The distinguishing criterion is the functional effect on spike generation: an IPSP opposes postsynaptic firing rather than promoting it \cite{purves-2001-excitatory-and-inhibitory-postsynaptic-potentials,purves-2001-summation-of-synaptic-potentials}.
+
+        In the central nervous system, inhibitory transmission is commonly mediated by gamma-aminobutyric acid (GABA) or glycine. Activation of ionotropic \(\mathrm{GABA_A}\) or glycine receptors increases membrane conductance to anions, predominantly chloride, whereas metabotropic \(\mathrm{GABA_B}\) receptors can produce slower inhibitory responses by regulating potassium and calcium channels. These mechanisms modify the postsynaptic membrane potential and/or its responsiveness to simultaneous excitatory inputs \cite{purves-2001-gaba-and-glycine-receptors}.
+
+        Importantly, an inhibitory response is \emph{not necessarily a hyperpolarization}. If the inhibitory synaptic reversal potential lies below the action-potential threshold, opening the associated channels can oppose firing even when the postsynaptic voltage changes only slightly or becomes somewhat more depolarized. Increased synaptic conductance can also reduce membrane resistance and attenuate coincident EPSPs, a mechanism called \emph{shunting inhibition}. Thus, the reversal potential, membrane conductance, and firing threshold must be considered together when distinguishing inhibitory from excitatory effects \cite{purves-2001-excitatory-and-inhibitory-postsynaptic-potentials,purves-2001-gaba-and-glycine-receptors}.
+
+        Multiple inhibitory responses can interact through spatial and temporal summation and can counterbalance concurrent excitation. Their strength, location, and timing help determine whether the net input reaches the threshold for an action potential, thereby shaping the timing and probability of neuronal firing \cite{purves-2001-summation-of-synaptic-potentials}.
     \bibliographystyle{plainnat}
     \bibliography{/home/donkarlo/Dropbox/repo/nd_shared_research/bibliography/bibliography.bib}
 \end{document}

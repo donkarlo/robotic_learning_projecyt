@@ -31,8 +31,19 @@
 
 \begin{document}
     \maketitle
-    Graded potentials are changes in membrane potential that vary according to the size of the stimulus, as opposed to being all-or-none.
-    \url{https://en.wikipedia.org/wiki/Graded_potential}
+
+    \section{Introduction}
+        A \textbf{graded potential} is a change in a cell's membrane potential whose amplitude and time course depend on the strength and duration of the input, rather than following the all-or-none behavior characteristic of a conventional action potential. Graded potentials occur in sensory receptor cells and in the dendrites and somata of neurons. They include sensory receptor potentials and postsynaptic potentials, and can provide continuously varying electrical signals for neural processing \citep{purves-2001-neuroscience,haag-1998-active-membrane-properties-and-signal-encoding-in-graded-potential-neurons}.
+
+        Graded potentials arise when a stimulus or synaptic input changes the conductance of ion channels in the cell membrane, altering the flow of ionic current and therefore the membrane voltage. Relative to the resting membrane potential, a response can be depolarizing or hyperpolarizing. Excitatory postsynaptic potentials (EPSPs) generally favor action-potential initiation, whereas inhibitory postsynaptic potentials (IPSPs) oppose it; inhibition may also act through increased membrane conductance (shunting) without a large hyperpolarization \citep{purves-2001-excitatory-and-inhibitory-postsynaptic-potentials}. The instantaneous voltage deviation can be expressed as
+        \begin{equation}
+            \Delta V_m(t) = V_m(t) - V_{\mathrm{rest}},
+        \end{equation}
+        where $V_m(t)$ denotes the membrane potential at time $t$ and $V_{\mathrm{rest}}$ denotes the resting membrane potential.
+
+        In contrast to a propagating action potential, a typical local graded potential does not regenerate itself as an all-or-none spike and therefore usually attenuates as it spreads along the membrane. Its magnitude at a given location depends on membrane properties, distance from the input, and the timing of other inputs. Several graded potentials can combine through \textbf{spatial summation} (inputs at different locations) and \textbf{temporal summation} (inputs arriving at different times). Their combined effect influences whether a spiking neuron reaches the threshold for action-potential initiation \citep{purves-2001-summation-of-synaptic-potentials,purves-2001-neuroscience}.
+
+        Graded signaling is not restricted to the preliminary stage of spike generation. Some neurons and sensory cells use graded membrane-voltage changes as a principal signaling mechanism, and these changes can regulate neurotransmitter release without requiring a conventional all-or-none spike. Graded potentials therefore support analog representation and integration of sensory and synaptic inputs, whereas action potentials provide a regenerative mechanism for transmitting signals over longer distances. The two signaling modes can also interact, including through effects of membrane voltage on spike waveform and synaptic transmission \citep{haag-1998-active-membrane-properties-and-signal-encoding-in-graded-potential-neurons,juusola-2007-coding-with-spike-shapes-and-graded-potentials-in-cortical-networks}.
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.9\textwidth]{/home/donkarlo/Dropbox/repo/nd_robotic_ai_learning_project/src/robot/part/body/part/nervous_system/action_potential/graded_or_binary/kind/graded_potential/graded_potential.png}
