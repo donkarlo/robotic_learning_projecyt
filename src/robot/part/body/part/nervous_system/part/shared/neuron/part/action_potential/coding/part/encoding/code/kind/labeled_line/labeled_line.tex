@@ -1,0 +1,49 @@
+\documentclass[a4paper]{article}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{minted}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{todonotes}
+\usepackage{forest}
+\usepackage{xstring}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{xparse}
+\usepackage{natbib}
+\usepackage{adjustbox}
+
+\usetikzlibrary{graphs,graphdrawing}
+\usegdlibrary{layered}
+
+% for external graphviz
+\input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/code_clips/external_graphviz.tex}
+
+% for tags
+\input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/part/control_sequence/kind/semtag/semtag.tex}
+
+% for links
+\input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/code_clips/seehere.tex}
+
+% for nested lists and sections
+\input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/code_clips/deep_structure.tex}
+
+\title{Labeled-line coding}
+\date{}
+\author{Mohammad Rahmani}
+
+\begin{document}
+   \maketitle
+
+
+   \section{Introduction}
+      Labeled-line coding is a hypothesis of sensory neural coding in which the identity of a particular sensory neuron class or functionally specialized neural pathway conveys information about the modality or quality of a stimulus. Under this account, downstream neural circuits can interpret activity partly according to \emph{which} pathway is activated, rather than relying solely on the shape or timing of individual action potentials. The \emph{label} therefore reflects the sensory specificity and connectivity of a pathway; it is not a literal identifier carried by each spike \cite{purves-2001-neural-coding-in-the-taste-system,ma-2010-labeled-lines-meet-and-talk-population-coding-of-somatic-sensations}.
+
+      An illustrative example comes from gustation, where labeled-line models propose that distinct classes of taste-responsive cells and their associated neural pathways convey particular taste qualities \cite{purves-2001-neural-coding-in-the-taste-system}. In somatosensation, relatively specialized pathways contribute to touch, pain, itch, and temperature processing. However, interactions and convergence between pathways can influence perception, so labeled-line coding and population-dependent processing are not necessarily mutually exclusive mechanisms \cite{ma-2010-labeled-lines-meet-and-talk-population-coding-of-somatic-sensations}.
+
+   \bibliographystyle{plainnat}
+   \bibliography{/home/donkarlo/Dropbox/repo/nd_shared_research/bibliography/bibliography.bib}
+\end{document}
