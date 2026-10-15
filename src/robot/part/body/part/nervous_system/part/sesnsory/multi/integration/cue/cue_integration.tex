@@ -16,28 +16,82 @@
 \usetikzlibrary{graphs,graphdrawing}
 \usegdlibrary{layered}
 
-% for external graphviz
 \input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/code_clips/external_graphviz.tex}
-
-% for tags
 \input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/part/control_sequence/kind/semtag/semtag.tex}
-
-% for links
 \input{/home/donkarlo/Dropbox/repo/nd_language_ai_project/src/nd_language_ai/formal/computer/programming/tex/latex/code_clips/seehere.tex}
 
-\title{Cue integration}
+\title{Cue Integration}
 \date{}
 \author{Mohammad Rahmani}
 
 \begin{document}
-    \maketitle
-    
-    \begin{itemize}
-        \item Statistically Optimal Multisensory Cue Integration: A Practical Tutorial \seeherefooter{https://www.researchgate.net/publication/282575320_Statistically_Optimal_Multisensory_Cue_Integration_A_Practical_Tutorial}
-        \item An Analysis of a Ring Attractor Model for Cue Integration \seeherefooter{https://www.researchgate.net/publication/326227083_An_Analysis_of_a_Ring_Attractor_Model_for_Cue_Integration}
-        \item Cue integration as a common mechanism for action and outcome bindings \seeherefooter{https://www.sciencedirect.com/science/article/abs/pii/S0010027720302420}
-    \end{itemize}
-    \seeherefooter{https://pmc.ncbi.nlm.nih.gov/articles/PMC3130032/}
+\maketitle
+
+    \section{Introduction}
+       Sensory signals are noisy and often provide different estimates of the same environmental or bodily property. Cue integration refers to combining informative cues to infer that property more accurately or precisely than would be possible using a single cue alone. A cue may be provided by a different sensory modality (e.g., vision and touch) or by a different source of information within one modality. The weighting of cues depends on their reliability, the task, and whether they are inferred to have a common cause \cite{ernst-2002-humans-integrate-visual-and-haptic-information-in-a-statistically-optimal-fashion,rohde-2016-statistically-optimal-multisensory-cue-integration-a-practical-tutorial,kording-2007-causal-inference-in-multisensory-perception}.
+
+    \section{Definition}
+       \textbf{Cue integration} is the perceptual or computational combination of two or more cues that provide evidence about a shared latent variable, such as an object's position, its size, or the observer's direction of self-motion. In the classical statistically optimal account, each cue contributes according to its precision (the inverse of its uncertainty variance), subject to assumptions about noise and shared causal origin \cite{rohde-2016-statistically-optimal-multisensory-cue-integration-a-practical-tutorial,ernst-2002-humans-integrate-visual-and-haptic-information-in-a-statistically-optimal-fashion}.
+
+       Importantly, the term \emph{cue} denotes a source of evidence, not necessarily a distinct sensory organ. For example, visual perspective and texture can both be cues to depth, whereas visual optic flow and vestibular signals can be cues to self-motion \cite{fetsch-2013-bridging-the-gap-between-theories-of-sensory-cue-integration-and-the-physiology-of-multisensory-neurons}.
+
+    \section{Computational Principles}
+       \subsection{Bayesian inference}
+          Let $s$ denote a latent property and let $c_1,\ldots,c_n$ be conditionally independent sensory observations. If these observations originate from the same property, Bayes' rule gives
+          \begin{equation}
+             p(s\mid c_1,\ldots,c_n)\propto p(s)\prod_{i=1}^{n}p(c_i\mid s).
+          \end{equation}
+          The posterior combines the evidence supplied by the individual likelihoods with prior knowledge; the precise result depends on the adopted probabilistic model \cite{kording-2007-causal-inference-in-multisensory-perception,ma-2006-bayesian-inference-with-probabilistic-population-codes}.
+
+       \subsection{Reliability-weighted combination}
+          For $n$ unbiased, independent Gaussian estimates $\hat{s}_i$ of the same scalar quantity, with variances $\sigma_i^2$, and with a uniform or negligible prior, the minimum-variance estimate is
+          \begin{equation}
+             \hat{s}_{\mathrm{int}}=\sum_{i=1}^{n}w_i\hat{s}_i,
+             \qquad
+             w_i=\frac{1/\sigma_i^2}{\sum_{j=1}^{n}1/\sigma_j^2},
+             \qquad
+             \sum_{i=1}^{n}w_i=1.
+          \end{equation}
+          Its variance is
+          \begin{equation}
+             \sigma_{\mathrm{int}}^2=\left(\sum_{i=1}^{n}\frac{1}{\sigma_i^2}\right)^{-1}.
+          \end{equation}
+          Thus a more precise cue receives a larger weight, and combining independent cues reduces estimation variance. These expressions do not automatically apply to correlated observations, biased cues, different latent quantities, or contexts in which the prior is influential \cite{ernst-2002-humans-integrate-visual-and-haptic-information-in-a-statistically-optimal-fashion,rohde-2016-statistically-optimal-multisensory-cue-integration-a-practical-tutorial}.
+
+       \subsection{Causal inference and selective integration}
+          Before combining cues, an observer may need to infer whether they originate from the same source. In audiovisual localization, for example, a visible event and a sound can belong to one object or to separate objects. Bayesian causal-inference models explicitly compare these alternatives, allowing integration, segregation, or model-averaged estimates as appropriate. Consequently, temporal coincidence alone does not imply that all available cues should be fused \cite{kording-2007-causal-inference-in-multisensory-perception}.
+
+    \section{Neuroscientific Mechanisms}
+       Perceptual cue weighting has measurable neuronal correlates, but a statistically optimal behavioral estimate does not by itself establish a unique cellular implementation. Probabilistic population-code models describe how activity across neuronal populations could represent sensory uncertainty and support Bayesian-like operations \cite{ma-2006-bayesian-inference-with-probabilistic-population-codes}.
+
+       In macaques performing visual--vestibular heading discrimination, activity in the dorsal medial superior temporal area (MSTd) reflected changes in cue reliability. Population decoding predicted much of the animals' reliability-dependent weighting, providing a link between multisensory neurons and a quantitative cue-integration computation \cite{fetsch-2012-neural-correlates-of-reliability-based-cue-weighting-during-multisensory-integration}. A broader review distinguishes this computational and psychophysical approach from studies of multisensory response modulation in individual neurons, while explaining how the two levels of analysis can be reconciled \cite{fetsch-2013-bridging-the-gap-between-theories-of-sensory-cue-integration-and-the-physiology-of-multisensory-neurons}.
+
+       Biologically inspired network models provide candidate implementations rather than direct demonstrations of how every brain circuit integrates cues. For instance, a ring-attractor model can combine orientation-related cues in proportion to certainty under moderate conflict, but may favor the more certain cue when conflict becomes large \cite{sun-2018-an-analysis-of-a-ring-attractor-model-for-cue-integration}. Reward-mediated learning models also demonstrate a possible developmental route by which reliability-sensitive cue weighting and approximate causal inference could emerge \cite{weisswange-2011-bayesian-cue-integration-as-a-developmental-outcome-of-reward-mediated-learning}.
+
+    \section{Difference Between Cue Integration and Sensory Integration}
+       \textbf{Sensory integration} is a broader description of how sensory signals interact or are combined in neural processing and behavior. In multisensory neuroscience, this includes neuronal response enhancement or suppression, cross-modal interactions, improved detection, and changes in perception or action \cite{stein-2008-multisensory-integration-current-issues-from-the-perspective-of-the-single-neuron}. \textbf{Cue integration} is a more specific description of combining cues as evidence about a variable; it frequently emphasizes estimates, uncertainty, reliability-dependent weights, and common-cause inference \cite{rohde-2016-statistically-optimal-multisensory-cue-integration-a-practical-tutorial,fetsch-2013-bridging-the-gap-between-theories-of-sensory-cue-integration-and-the-physiology-of-multisensory-neurons}.
+
+       \begin{itemize}
+          \item \textbf{Scope:} Sensory integration encompasses diverse interactions among sensory signals; cue integration focuses on combining informative cues to estimate or judge a property.
+          \item \textbf{Modalities:} The term multisensory integration specifically concerns different modalities, whereas cue integration can combine cues from either the same or different modalities.
+          \item \textbf{Typical question:} Sensory integration asks how sensory inputs interact in neural circuits and perception. Cue integration asks how much weight each cue should receive, and when estimates should be combined.
+          \item \textbf{Outcome:} Cue integration often yields an estimate or posterior distribution; sensory integration may also yield changes in detection, response strength, object perception, or behavior.
+       \end{itemize}
+
+       The concepts overlap rather than representing mutually exclusive biological processes: statistically weighted audiovisual or visual--vestibular cue integration is one form of multisensory integration. Conversely, a cross-modal interaction or a later association between an object and its word is not, without further evidence, an instance of reliability-weighted cue integration. Conceptual recognition and lexical retrieval require additional representational operations beyond the standard cue-combination equations \cite{stein-2008-multisensory-integration-current-issues-from-the-perspective-of-the-single-neuron,fetsch-2013-bridging-the-gap-between-theories-of-sensory-cue-integration-and-the-physiology-of-multisensory-neurons}.
+
+    \section{Representative Studies}
+       \begin{itemize}
+          \item \textbf{Ernst and Banks (2002):} Visual and haptic estimates of object height were combined in a way consistent with minimum-variance weighting \cite{ernst-2002-humans-integrate-visual-and-haptic-information-in-a-statistically-optimal-fashion}.
+          \item \textbf{Alais and Burr (2004):} The influence of visual and auditory localization cues shifted with visual precision, consistent with near-optimal audiovisual integration \cite{alais-2004-the-ventriloquist-effect-results-from-near-optimal-bimodal-integration}.
+          \item \textbf{Rohde et al.\ (2016):} A tutorial formalized the assumptions, derivations, and experimental interpretation of statistically optimal multisensory cue integration \cite{rohde-2016-statistically-optimal-multisensory-cue-integration-a-practical-tutorial}.
+          \item \textbf{K\"ording et al.\ (2007):} Audiovisual localization supported causal-inference accounts that distinguish common from separate sources \cite{kording-2007-causal-inference-in-multisensory-perception}.
+          \item \textbf{Fetsch et al.\ (2012):} Single-neuron recordings and population decoding in MSTd linked visual--vestibular reliability weighting to behavior \cite{fetsch-2012-neural-correlates-of-reliability-based-cue-weighting-during-multisensory-integration}.
+          \item \textbf{Sun et al.\ (2018):} A computational ring-attractor network showed certainty-sensitive integration for moderate conflicts and a tendency toward cue selection under larger conflicts \cite{sun-2018-an-analysis-of-a-ring-attractor-model-for-cue-integration}.
+          \item \textbf{Weisswange et al.\ (2011):} A reinforcement-learning model acquired reliability-sensitive cue combination without implementing the Bayesian rule directly \cite{weisswange-2011-bayesian-cue-integration-as-a-developmental-outcome-of-reward-mediated-learning}.
+          \item \textbf{Yamamoto (2020):} Precision-weighted temporal cue integration was investigated as an account of binding between action timing and perceived sensory-outcome timing; this is an extension beyond conventional spatial multisensory localization \cite{yamamoto-2020-cue-integration-as-a-common-mechanism-for-action-and-outcome-bindings}.
+       \end{itemize}
+
     \bibliographystyle{plainnat}
     \bibliography{/home/donkarlo/Dropbox/repo/nd_shared_research/bibliography/bibliography.bib}
 \end{document}
